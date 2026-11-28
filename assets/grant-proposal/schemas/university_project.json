@@ -1,0 +1,33 @@
+{
+  "id": "university_project",
+  "name": "校级课题 / 校内科研项目申报书（通用结构）",
+  "aliases": ["校级课题", "校级项目", "校内基金", "校基金"],
+  "notes": "校级模板通常最简，但“立项依据—研究内容—技术路线—预期成果—经费”五段不能缺。",
+  "limits": {
+    "total_hanzi": {"max": 6000, "scope": "正文（不含参考文献与预算表）"},
+    "abstract_hanzi": {"max": 300, "scope": "项目摘要"}
+  },
+  "sections": [
+    {"id": "abstract", "title": "项目摘要 / 项目简介", "level": 1, "required": true,
+     "match": ["摘要", "项目简介"]},
+    {"id": "1", "title": "立项依据", "level": 1, "required": true, "match": ["立项依据"],
+     "expect_children": 1,
+     "children": [
+       {"id": "1.1", "title": "研究意义", "level": 2, "required": true,
+        "match": ["研究意义", "必要性", "研究背景"]},
+       {"id": "1.2", "title": "国内外研究现状", "level": 2, "required": true,
+        "match": ["研究现状", "国内外"]}
+     ]},
+    {"id": "2", "title": "研究内容与研究目标", "level": 1, "required": true,
+     "match": ["研究内容", "研究目标"]},
+    {"id": "3", "title": "研究方案与技术路线", "level": 1, "required": true,
+     "match": ["研究方案", "技术路线"], "require_figures": 1},
+    {"id": "4", "title": "特色与创新点", "level": 1, "required": true,
+     "match": ["创新点", "特色与创新", "创新之处"]},
+    {"id": "5", "title": "研究基础", "level": 1, "required": false, "match": ["研究基础"]},
+    {"id": "6", "title": "进度安排", "level": 1, "required": true,
+     "match": ["进度安排", "年度计划", "实施计划"]},
+    {"id": "7", "title": "预期成果", "level": 1, "required": true, "match": ["预期成果"]},
+    {"id": "8", "title": "经费预算", "level": 1, "required": true, "match": ["经费预算", "经费"]}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "dsh-grant-proposal",
+  "version": "1.0.0",
+  "description": "申报书工坊：基金/项目申报书的工业化辅助——解析 docx 模板、约束章节结构、声明式生成 matplotlib 图表、按历史评审意见识别高风险问题、交付前结构化自查。内置国自然/省基金/校级课题/大创四套 schema。",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "switch33-os",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switch33-os/dsh-grant-proposal.git"
+  },
+  "homepage": "https://github.com/switch33-os/dsh-grant-proposal#readme",
+  "bugs": {
+    "url": "https://github.com/switch33-os/dsh-grant-proposal/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "grant",
+    "proposal",
+    "nsfc",
+    "docx",
+    "matplotlib",
+    "agent-skill",
+    "申报书",
+    "基金申请"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon.svg": "./icon.svg",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "assets",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node -e \"JSON.parse(require('node:fs').readFileSync('package.json','utf8'));console.log('manifest ok')\"",
+    "test:py": "python assets/grant-proposal/tests/test_smoke.py",
+    "eval": "python assets/grant-proposal/gp.py eval --workdir .evalrun --out .evalrun/scorecard.md"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "_comment": "图表清单示例。复制这个文件，改 data 即可，不需要写 matplotlib 代码。命令行：python gp.py fig render examples/figs/manifest.json",
+  "outdir": "out",
+  "max_width_cm": 14.6,
+  "figs": [
+    {
+      "id": "fig_scale",
+      "recipe": "bars",
+      "size_cm": [15.0, 9.0],
+      "caption": "图1　智能体规模化落地与治理滞后",
+      "source": "数据来源：Gartner (2025); IBM Cost of a Data Breach (2025)",
+      "data": {
+        "labels": ["2024", "2025", "2026（预测）"],
+        "values": [3, 12, 40],
+        "colors": ["#D7E5E9", "#9DC0C9", "#2A6F7F"]
+      },
+      "options": {
+        "value_suffix": "%",
+        "ymax": 50,
+        "title": "内置任务型智能体的企业占比",
+        "xlabel": "",
+        "hide_yticks": true
+      }
+    },
+    {
+      "id": "fig_gap",
+      "recipe": "barh",
+      "size_cm": [15.0, 8.0],
+      "caption": "图2　企业侧的治理与可见性缺口",
+      "source": "数据来源：IBM (2025); Cloud Security Alliance (2026)",
+      "data": {
+        "items": [
+          {"label": "缺失基础访问控制", "value": 97, "note": "IBM, 2025"},
+          {"label": "缺乏 AI 风险治理政策", "value": 87, "note": "IBM, 2025"},
+          {"label": "存在未知/影子智能体", "value": 82, "note": "CSA, 2026"},
+          {"label": "泄露由影子 AI 直接导致", "value": 20, "note": "IBM, 2025"}
+        ]
+      },
+      "options": {
+        "value_suffix": "%",
+        "xmax": 140,
+        "threshold": 80,
+        "note_x": 112,
+        "xticks": [0, 25, 50, 75, 100],
+        "xlabel": "企业占比（%）",
+        "title": "治理能力的四个缺口"
+      }
+    },
+    {
+      "id": "fig_compose",
+      "recipe": "donut_pair",
+      "size_cm": [15.0, 7.5],
+      "caption": "图3　风险构成与处置进展",
+      "source": "数据来源：示例数据，请替换为实际来源",
+      "data": {
+        "panels": [
+          {
+            "title": "风险类型构成",
+            "center_top": "43%",
+            "center_bottom": "命令注入",
+            "items": [
+              {"label": "命令注入", "value": 43},
+              {"label": "SSRF", "value": 30},
+              {"label": "路径穿越", "value": 22},
+              {"label": "其他", "value": 5}
+            ]
+          },
+          {
+            "title": "披露后的厂商响应",
+            "center_top": "30%",
+            "center_bottom": "完成修复",
+            "items": [
+              {"label": "认为风险可接受", "value": 45},
+              {"label": "未作回应", "value": 25},
+              {"label": "已确认并修复", "value": 30}
+            ]
+          }
+        ]
+      },
+      "options": {"value_suffix": "%"}
+    },
+    {
+      "id": "fig_flow",
+      "recipe": "flow",
+      "size_cm": [15.0, 12.0],
+      "caption": "图4　技术路线",
+      "source": "",
+      "data": {
+        "stages": [
+          {"title": "① 任务输入", "desc": "自然语言意图与业务约束"},
+          {"title": "② 意图解析", "desc": "任务分解与子目标"},
+          {"title": "③ 工具选择", "desc": "依据名称/描述/Schema 选定"},
+          {"title": "④ 参数构造", "desc": "生成字段集合 F"},
+          {"title": "⑤ 授权判定", "desc": "令牌、scope 与策略匹配"},
+          {"title": "⑥ 执行与返回", "desc": "返回字段集合 R"}
+        ],
+        "callouts": [
+          {"index": 1, "title": "工具投毒", "desc": "描述中嵌入隐藏指令"},
+          {"index": 3, "title": "字段膨胀", "desc": "请求了任务不需要的字段"},
+          {"index": 5, "title": "全量返回", "desc": "敏感字段随结果进入上下文"}
+        ],
+        "footer": {
+          "title": "本项目的判定位置",
+          "text": "在④与⑥之间加入“任务条件化字段级判定 + 可验证最小修复”"
+        }
+      },
+      "options": {"box_height": 8.6, "gap": 3.4}
+    },
+    {
+      "id": "fig_layers",
+      "recipe": "layers",
+      "size_cm": [15.0, 10.5],
+      "caption": "图5　技术体系与本项目定位",
+      "source": "",
+      "data": {
+        "rows": [
+          {"name": "治理与评测层", "tech": "安全基准 · 审计证据链 · 合规与最小必要", "risk": "应对：不可追溯、无法度量"},
+          {"name": "运行时防护层", "tech": "网关拦截 · 策略与信息流控制 · 越权检测", "risk": "应对：权限越界、工具滥用", "highlight": true, "extra": "本项目：任务条件化的字段级判定"},
+          {"name": "协议与身份层", "tech": "OAuth 2.1 · 受众绑定 · Capability 声明", "risk": "应对：混淆代理、令牌透传"},
+          {"name": "模型与内容层", "tech": "对齐训练 · 注入检测 · 输出过滤", "risk": "应对：提示注入、目标劫持"},
+          {"name": "数据与供应链层", "tech": "数据分级 · 来源溯源 · 依赖扫描", "risk": "应对：记忆污染、供应链投毒"}
+        ],
+        "note": "分层依据为防护介入点：越往上越接近治理，越往下越接近数据与模型。"
+      },
+      "options": {"box_height": 16.0}
+    }
+  ]
+}

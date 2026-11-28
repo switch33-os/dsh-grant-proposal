@@ -1,0 +1,129 @@
+{
+  "id": "dachuang_scu",
+  "name": "大学生创新训练计划·创新类项目申报书（四川大学版式）",
+  "aliases": ["大创", "大学生创新创业训练计划", "创新类项目"],
+  "notes": "依据《创新类计划项目申报书模版》整理。正文以“立项依据与研究内容”为评审重点，建议 8000 字以内（不含参考文献）。",
+  "limits": {
+    "total_hanzi": {"max": 8000, "scope": "立项依据与研究内容（第 1—4 部分，不含参考文献）",
+                    "count_ids": ["1", "2", "3", "4"]},
+    "abstract_hanzi": {"max": 200, "scope": "项目摘要"},
+    "innovation_hanzi": {"max": 100, "scope": "特色创新点，建议 2—3 点"}
+  },
+  "sections": [
+    {
+      "id": "abstract", "title": "项目摘要", "level": 1, "required": true,
+      "match": ["项目摘要", "摘要"], "front": true,
+      "hanzi": {"min": 150, "max": 200},
+      "hint": "摘要一般包括：目标、内容、方法、创新点、预期成果。"
+    },
+    {
+      "id": "innovation", "title": "特色创新点", "level": 1, "required": true,
+      "match": ["特色创新点"], "front": true,
+      "hanzi": {"min": 40, "max": 100},
+      "hint": "限 100 字以内，2—3 点，每点一句判断句。"
+    },
+    {
+      "id": "1", "title": "项目的立项依据", "level": 2, "required": true,
+      "match": ["立项依据"],
+      "hanzi": {"min": 1500, "max": 3500},
+      "hint": "理工医科：研究意义、国内外研究现状及发展动态分析，附主要参考文献目录。",
+      "children": [
+        {
+          "id": "1.1", "title": "研究意义", "level": 3, "required": true,
+          "match": ["研究意义", "必要性", "项目背景", "研究背景"],
+          "hint": "回答“为什么值得做”，要有政策/产业/技术三层依据。"
+        },
+        {
+          "id": "1.2", "title": "国内外研究现状及发展动态分析", "level": 3, "required": true,
+          "match": ["研究现状", "发展动态", "国内外现状", "国内外研究"],
+          "hanzi": {"min": 600, "max": 1600},
+          "hint": "按方法脉络分 3—5 类梳理，每类给出代表作与不足，最后落到本项目空白。"
+        },
+        {
+          "id": "1.3", "title": "参考文献目录", "level": 3, "required": true,
+          "match": ["参考文献", "主要参考文献", "参考书目"],
+          "require_references": true,
+          "hint": "GB/T 7714；正文一处引注对应一条文献。"
+        }
+      ]
+    },
+    {
+      "id": "2", "title": "拟解决的关键科学问题、研究内容、总体框架、重点难点、主要目标", "level": 2,
+      "required": true,
+      "match": ["关键科学问题", "研究内容", "研究目标"],
+      "expect_children": 2,
+      "hint": "模板明确列为“重点阐述内容”。",
+      "children": [
+        {"id": "2.1", "title": "拟解决的关键科学问题", "level": 3, "required": true,
+         "match": ["关键科学问题", "科学问题"]},
+        {"id": "2.2", "title": "研究内容", "level": 3, "required": true,
+         "match": ["研究内容"]},
+        {"id": "2.3", "title": "总体框架", "level": 3, "required": false,
+         "match": ["总体框架", "研究框架", "总体思路"]},
+        {"id": "2.4", "title": "重点难点", "level": 3, "required": false,
+         "match": ["重点难点", "重点与难点"]},
+        {"id": "2.5", "title": "主要目标", "level": 3, "required": true,
+         "match": ["主要目标", "研究目标"]}
+      ]
+    },
+    {
+      "id": "3", "title": "拟采取的研究方案及可行性分析", "level": 2, "required": true,
+      "match": ["研究方案", "可行性分析"],
+      "expect_children": 2,
+      "require_figures": 1,
+      "hint": "研究方法、技术路线、实验手段、关键技术；技术路线建议配一张流程图。",
+      "children": [
+        {"id": "3.1", "title": "研究方法", "level": 3, "required": true,
+         "match": ["研究方法"]},
+        {"id": "3.2", "title": "技术路线", "level": 3, "required": true,
+         "match": ["技术路线"], "require_figures": 1},
+        {"id": "3.3", "title": "实验手段", "level": 3, "required": false,
+         "match": ["实验手段", "实验条件"]},
+        {"id": "3.4", "title": "关键技术", "level": 3, "required": false,
+         "match": ["关键技术"]},
+        {"id": "3.5", "title": "可行性分析", "level": 3, "required": true,
+         "match": ["可行性"]}
+      ]
+    },
+    {
+      "id": "4", "title": "本项目的特色与创新点", "level": 2, "required": true,
+      "match": ["特色与创新点", "创新之处", "特色与创新"],
+      "hanzi": {"min": 200, "max": 800},
+      "hint": "建议 2—3 点，每点写“与已有工作比，差异在哪”。"
+    },
+    {
+      "id": "5", "title": "研究基础与工作条件", "level": 1, "required": false,
+      "match": ["研究基础", "工作条件"], "expect_children": 2,
+      "hint": "负责人研究基础、指导教师研究基础、工作条件，各 200—300 字。",
+      "children": [
+        {"id": "5.1", "title": "项目负责人研究基础", "level": 2, "required": false,
+         "match": ["负责人研究基础"]},
+        {"id": "5.2", "title": "指导教师研究基础", "level": 2, "required": false,
+         "match": ["指导教师研究基础"]},
+        {"id": "5.3", "title": "工作条件", "level": 2, "required": false,
+         "match": ["工作条件"]}
+      ]
+    },
+    {
+      "id": "6", "title": "承担的与本项目相关的科研项目情况", "level": 1, "required": false,
+      "match": ["承担的", "科研项目情况"]
+    },
+    {
+      "id": "7", "title": "完成大创项目情况", "level": 1, "required": false,
+      "match": ["完成大创", "过往完成大创"],
+      "hint": "未承担过的写“无”。"
+    },
+    {
+      "id": "8", "title": "申请人成果和奖励情况", "level": 1, "required": false,
+      "match": ["成果和奖励", "申请人成果"]
+    },
+    {
+      "id": "9", "title": "预期成果形式", "level": 1, "required": true,
+      "match": ["预期成果"]
+    },
+    {
+      "id": "10", "title": "项目经费概要", "level": 1, "required": true,
+      "match": ["经费"]
+    }
+  ]
+}

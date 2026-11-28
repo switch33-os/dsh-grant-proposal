@@ -1,0 +1,58 @@
+{
+  "id": "nsfc_general",
+  "name": "国家自然科学基金·面上/青年项目（报告正文结构）",
+  "aliases": ["国自然", "NSFC", "面上项目", "青年基金"],
+  "notes": "按 NSFC 报告正文通用提纲整理。正文篇幅以当年《项目指南》为准，通常 4000—8000 字；此处上限 8000 仅为提醒，不替代官方要求。",
+  "limits": {
+    "total_hanzi": {"max": 8000, "scope": "立项依据与研究内容（不含参考文献）"},
+    "abstract_hanzi": {"max": 400, "scope": "项目摘要"}
+  },
+  "sections": [
+    {"id": "abstract", "title": "项目摘要", "level": 1, "required": true,
+     "match": ["摘要"], "hanzi": {"min": 300, "max": 400},
+     "hint": "400 字以内，含科学问题、内容、方法、目标。"},
+    {
+      "id": "1", "title": "立项依据与研究内容", "level": 1, "required": true,
+      "match": ["立项依据"], "expect_children": 3,
+      "children": [
+        {"id": "1.1", "title": "项目的立项依据", "level": 2, "required": true,
+         "match": ["立项依据"],
+         "hanzi": {"min": 2000, "max": 4000},
+         "hint": "研究意义、国内外研究现状及发展动态分析，附主要参考文献目录。"},
+        {"id": "1.2", "title": "项目的研究内容、研究目标，以及拟解决的关键科学问题", "level": 2,
+         "required": true, "match": ["研究内容", "研究目标", "关键科学问题"],
+         "expect_children": 2,
+         "children": [
+           {"id": "1.2.1", "title": "研究内容", "level": 3, "required": true, "match": ["研究内容"]},
+           {"id": "1.2.2", "title": "研究目标", "level": 3, "required": true, "match": ["研究目标"]},
+           {"id": "1.2.3", "title": "拟解决的关键科学问题", "level": 3, "required": true,
+            "match": ["关键科学问题", "科学问题"]}
+         ]},
+        {"id": "1.3", "title": "拟采取的研究方案及可行性分析", "level": 2, "required": true,
+         "match": ["研究方案", "可行性"], "require_figures": 1,
+         "hint": "研究方法、技术路线、实验手段、关键技术；技术路线建议配图。"},
+        {"id": "1.4", "title": "本项目的特色与创新之处", "level": 2, "required": true,
+         "match": ["特色与创新", "创新之处"]},
+        {"id": "1.5", "title": "年度研究计划及预期研究结果", "level": 2, "required": true,
+         "match": ["年度研究计划", "预期研究结果", "年度计划"]}
+      ]
+    },
+    {
+      "id": "2", "title": "研究基础与工作条件", "level": 1, "required": true,
+      "match": ["研究基础"], "expect_children": 2,
+      "children": [
+        {"id": "2.1", "title": "研究基础", "level": 2, "required": true, "match": ["研究基础"]},
+        {"id": "2.2", "title": "工作条件", "level": 2, "required": true, "match": ["工作条件"]},
+        {"id": "2.3", "title": "正在承担的与本项目相关的科研项目情况", "level": 2,
+         "required": false, "match": ["正在承担"]},
+        {"id": "2.4", "title": "完成国家自然科学基金项目情况", "level": 2,
+         "required": false, "match": ["完成国家自然科学基金"]}
+      ]
+    },
+    {"id": "3", "title": "其他需要说明的问题", "level": 1, "required": false,
+     "match": ["其他需要说明"]},
+    {"id": "4", "title": "参考文献", "level": 1, "required": true,
+     "match": ["参考文献"], "require_references": true},
+    {"id": "5", "title": "经费申请", "level": 1, "required": false, "match": ["经费"]}
+  ]
+}

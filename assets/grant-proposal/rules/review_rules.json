@@ -1,0 +1,38 @@
+{
+  "_comment": "可调参数。改完直接生效，不需要改代码。",
+  "placeholders": [
+    "摘要一般包括",
+    "【工具名称",
+    "【日期】",
+    "（建议",
+    "建议\\s*\\d+\\s*字",
+    "限\\s*\\d+\\s*字",
+    "此处填写",
+    "请填写",
+    "待补充",
+    "待完善",
+    "未填写",
+    "XXXX",
+    "（可选）",
+    "注：请",
+    "说明：请",
+    "示例："
+  ],
+  "markdown": [
+    "\\*\\*",
+    "^#{1,6}\\s",
+    "var\\(--",
+    "\\]\\([^)]{1,200}\\)",
+    "`[^`\\n]{1,60}`"
+  ],
+  "thresholds": {
+    "min_ref_figures": 0,
+    "max_path_cm": 15.0,
+    "max_fig_height_ratio": 0.55,
+    "empty_paragraph_warn": 3,
+    "distinct_fonts_warn": 3,
+    "distinct_sizes_warn": 4
+  },
+  "halfwidth_chars": [",", ";", ":", "?", "!"],
+  "source_markers": ["注：", "注:", "来源", "资料来源", "数据来源"]
+}

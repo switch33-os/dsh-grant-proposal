@@ -1,0 +1,41 @@
+{
+  "id": "provincial_fund",
+  "name": "省部级基金 / 重点研发计划项目申报书（通用结构）",
+  "aliases": ["省基金", "省自然科学基金", "省重点研发", "省部级课题"],
+  "notes": "各省模板差异较大，此处给出通用骨架。拿到实际模板后，用 `gp outline 模板.docx` 查看层级，再据此增删章节。",
+  "limits": {
+    "total_hanzi": {"max": 10000, "scope": "立项依据至预期成果（不含参考文献与预算表）"},
+    "abstract_hanzi": {"max": 400, "scope": "项目摘要"}
+  },
+  "sections": [
+    {"id": "abstract", "title": "项目摘要", "level": 1, "required": true, "match": ["摘要"]},
+    {"id": "1", "title": "立项依据", "level": 1, "required": true, "match": ["立项依据"],
+     "expect_children": 1,
+     "children": [
+       {"id": "1.1", "title": "研究意义", "level": 2, "required": true,
+        "match": ["研究意义", "必要性", "研究背景"]},
+       {"id": "1.2", "title": "国内外研究现状及发展趋势", "level": 2, "required": true,
+        "match": ["研究现状", "发展趋势", "国内外"]}
+     ]},
+    {"id": "2", "title": "研究内容与研究目标", "level": 1, "required": true,
+     "match": ["研究内容", "研究目标"], "expect_children": 1,
+     "children": [
+       {"id": "2.1", "title": "研究内容", "level": 2, "required": true, "match": ["研究内容"]},
+       {"id": "2.2", "title": "研究目标", "level": 2, "required": true, "match": ["研究目标", "主要目标"]},
+       {"id": "2.3", "title": "拟解决的关键技术问题", "level": 2, "required": false,
+        "match": ["关键技术问题", "关键问题", "科学问题"]}
+     ]},
+    {"id": "3", "title": "研究方案与技术路线", "level": 1, "required": true,
+     "match": ["研究方案", "技术路线"], "require_figures": 1},
+    {"id": "4", "title": "特色与创新", "level": 1, "required": true,
+     "match": ["特色与创新", "创新点", "创新之处"]},
+    {"id": "5", "title": "研究基础与工作条件", "level": 1, "required": true,
+     "match": ["研究基础", "工作条件"]},
+    {"id": "6", "title": "年度计划与预期成果", "level": 1, "required": true,
+     "match": ["年度计划", "预期成果", "进度安排"]},
+    {"id": "7", "title": "经费预算及说明", "level": 1, "required": true,
+     "match": ["经费预算", "经费"]},
+    {"id": "8", "title": "参考文献", "level": 1, "required": false,
+     "match": ["参考文献"], "require_references": true}
+  ]
+}

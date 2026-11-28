@@ -1,0 +1,18 @@
+{
+  "_comment": "真值来源：2026-10-21 人工评审意见《模板审阅意见_立项依据结构核查.docx》。verifiable=false 表示该条目在现有可解析文档上无法验证（例如封面信息只存在于损坏的模板里）。",
+  "items": [
+    {"id": "H01", "label": "文件包损坏：图片关系指向 ../NULL", "rule": "docx_broken_rel", "doc": "template_raw", "verifiable": true},
+    {"id": "H02", "label": "1.1.3 层级断裂（风险清单被提升为同级章节）", "rule": "empty_shell_section", "doc": "draft", "verifiable": false},
+    {"id": "H03", "label": "缺“国内外研究现状及发展动态分析”", "rule": "missing_section", "keyword": "研究现状", "doc": "draft", "verifiable": true},
+    {"id": "H04", "label": "图未在正文引称", "rule": "figure_not_referenced", "doc": "draft", "verifiable": true},
+    {"id": "H05", "label": "表未在正文引称", "rule": "table_not_referenced", "doc": "draft", "verifiable": true},
+    {"id": "H06", "label": "正文字体混排", "rule": "font_mixed", "doc": "template_repaired", "verifiable": true},
+    {"id": "H07", "label": "正文字号混排", "rule": "size_mixed", "doc": "template_repaired", "verifiable": true},
+    {"id": "H08", "label": "图片过高，易跨页", "rule": "figure_too_tall", "doc": "draft", "verifiable": true},
+    {"id": "H09", "label": "空段落过多", "rule": "empty_paragraph", "doc": "draft", "verifiable": true},
+    {"id": "H10", "label": "图缺“注/来源”", "rule": "caption_source_missing", "doc": "draft", "verifiable": true},
+    {"id": "H11", "label": "Markdown 残留", "rule": "markdown_residue", "doc": "template_repaired", "verifiable": true},
+    {"id": "H12", "label": "图片宽度超版心", "rule": "figure_width_overflow", "doc": "template_repaired", "verifiable": true},
+    {"id": "H13", "label": "封面起止年份与正文引用冲突", "rule": "date_conflict", "doc": "template_repaired", "verifiable": false}
+  ]
+}
